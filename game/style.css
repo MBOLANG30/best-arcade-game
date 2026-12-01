@@ -1,0 +1,49 @@
+/* VOIDBREAKER — page chrome around the arena canvas. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #03040a;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
+  color: #e8fbff;
+}
+
+#stage {
+  width: min(1280px, 100vw);
+  padding: 12px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #05060f;
+  border: 1px solid rgba(64, 224, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 0 42px rgba(61, 255, 200, 0.14), 0 0 120px rgba(64, 224, 255, 0.08);
+  cursor: none;
+}
+
+#game:focus-visible {
+  outline: 2px solid #3dffc8;
+  outline-offset: 3px;
+}
+
+#hint {
+  margin: 10px 4px 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #7fa8c9;
+  text-align: center;
+}
