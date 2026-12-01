@@ -2,7 +2,7 @@
 // One clear job: every hostile ship, how waves are built, and the VOIDMAW
 // boss that arrives every fifth wave.
 import { ARENA, BOSS, ENEMY, WAVES } from './config.js';
-import { clamp, createSeededRandom, pickFrom, randomRange } from './rng.js';
+import { clamp, createSeededRandom, randomRange, shuffleInPlace } from './rng.js';
 import { fireEnemyShot, fireEnemySpread } from './bullets.js';
 
 export function createEnemySwarm() {
@@ -21,6 +21,12 @@ export function buildWaveQueue(wave, random) {
     queue.push(kind);
   }
   if (wave % WAVES.bossEvery === 0) queue.push('boss');
+  // Shuffle the spawn order so each wave reads differently, while the
+  // boss (if any) always arrives last.
+  const hasBoss = queue[queue.length - 1] === 'boss';
+  if (hasBoss) queue.pop();
+  shuffleInPlace(random, queue);
+  if (hasBoss) queue.push('boss');
   return queue;
 }
 
